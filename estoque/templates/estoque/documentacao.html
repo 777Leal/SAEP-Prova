@@ -1,0 +1,485 @@
+{% extends 'estoque/base.html' %}
+{% load static %}
+
+{% block title %}Documentação - Controle de Estoque{% endblock %}
+{% block page_title %}Documentação do Sistema{% endblock %}
+
+{% block content %}
+<style>
+    .doc-nav {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .doc-nav button {
+        padding: 10px 16px;
+        border: 1px solid var(--gray-300);
+        background-color: white;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .doc-nav button.active {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .doc-section {
+        display: none;
+    }
+
+    .doc-section.active {
+        display: block;
+    }
+
+    .doc-content {
+        background-color: white;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .doc-content h3 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 10px;
+    }
+
+    .doc-content h4 {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: var(--gray-900);
+    }
+
+    .doc-content p {
+        margin-bottom: 15px;
+        line-height: 1.8;
+    }
+
+    .doc-content ul, .doc-content ol {
+        margin-left: 20px;
+        margin-bottom: 15px;
+    }
+
+    .doc-content li {
+        margin-bottom: 8px;
+    }
+
+    .table-doc {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    .table-doc th, .table-doc td {
+        padding: 12px;
+        text-align: left;
+        border: 1px solid var(--gray-300);
+    }
+
+    .table-doc th {
+        background-color: var(--gray-100);
+        font-weight: 600;
+    }
+
+    .code-block {
+        background-color: var(--gray-100);
+        padding: 15px;
+        border-radius: var(--border-radius);
+        overflow-x: auto;
+        margin: 15px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+    }
+
+    .badge-doc {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 5px;
+    }
+
+    .badge-required {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+
+    .badge-optional {
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+</style>
+
+<div class="doc-nav">
+    <button class="doc-btn active" onclick="mostrarSecao('requisitos')">📋 Requisitos</button>
+    <button class="doc-btn" onclick="mostrarSecao('modelagem')">🗄️ Modelagem BD</button>
+    <button class="doc-btn" onclick="mostrarSecao('desenvolvimento')">⚙️ Desenvolvimento</button>
+    <button class="doc-btn" onclick="mostrarSecao('arquitetura')">🏗️ Arquitetura</button>
+    <button class="doc-btn" onclick="mostrarSecao('testes')">✅ Testes</button>
+    <button class="doc-btn" onclick="mostrarSecao('guia')">📖 Guia de Uso</button>
+</div>
+
+<!-- SEÇÃO: REQUISITOS -->
+<div id="requisitos" class="doc-section active">
+    <div class="doc-content">
+        <h2>📋 Documentação de Requisitos</h2>
+
+        <h3>Visão Geral do Projeto</h3>
+        <p>
+            O sistema de Controle de Estoque para Ferramentas e Equipamentos Manuais foi desenvolvido para 
+            gerenciar de forma eficiente o estoque de uma oficina ou fabricante de ferramentas. O sistema 
+            permite o cadastro, rastreamento e controle de ferramentas com características específicas.
+        </p>
+
+        <h3>Requisitos Funcionais</h3>
+        <table class="table-doc">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Requisito</th>
+                    <th>Descrição</th>
+                    <th>Prioridade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>RF-01</td>
+                    <td>Cadastrar Ferramenta</td>
+                    <td>Permitir o cadastro de novas ferramentas com marca, modelo, material, tamanho, peso e tensão elétrica</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-02</td>
+                    <td>Editar Ferramenta</td>
+                    <td>Permitir a edição de dados de ferramentas já cadastradas</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-03</td>
+                    <td>Deletar Ferramenta</td>
+                    <td>Permitir a exclusão de ferramentas do sistema</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-04</td>
+                    <td>Listar Ferramentas</td>
+                    <td>Exibir lista completa de ferramentas com status de estoque</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-05</td>
+                    <td>Registrar Movimentação</td>
+                    <td>Registrar entrada e saída de ferramentas do estoque</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-06</td>
+                    <td>Visualizar Histórico</td>
+                    <td>Exibir histórico completo de movimentações</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-07</td>
+                    <td>Alertas de Estoque</td>
+                    <td>Alertar quando estoque estiver baixo ou zerado</td>
+                    <td><span class="badge-doc badge-required">ALTA</span></td>
+                </tr>
+                <tr>
+                    <td>RF-08</td>
+                    <td>Dashboard</td>
+                    <td>Exibir resumo visual do estoque</td>
+                    <td><span class="badge-doc badge-optional">MÉDIA</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Requisitos Não-Funcionais</h3>
+        <ul>
+            <li><strong>Desempenho:</strong> O sistema deve responder em menos de 2 segundos</li>
+            <li><strong>Disponibilidade:</strong> Sistema disponível 24/7</li>
+            <li><strong>Segurança:</strong> Proteção contra CSRF e injeção SQL</li>
+            <li><strong>Usabilidade:</strong> Interface intuitiva e responsiva</li>
+            <li><strong>Manutenibilidade:</strong> Código bem estruturado e documentado</li>
+        </ul>
+
+        <h3>Características das Ferramentas</h3>
+        <p>Cada ferramenta deve ter os seguintes atributos:</p>
+        <ul>
+            <li><strong>Marca:</strong> Fabricante da ferramenta (obrigatório)</li>
+            <li><strong>Modelo:</strong> Identificação do modelo (obrigatório)</li>
+            <li><strong>Material:</strong> Material de fabricação (opcional)</li>
+            <li><strong>Tamanho:</strong> Dimensão ou tamanho (opcional)</li>
+            <li><strong>Peso:</strong> Peso da ferramenta (opcional)</li>
+            <li><strong>Tensão Elétrica:</strong> Para ferramentas elétricas (opcional)</li>
+            <li><strong>Quantidade em Estoque:</strong> Número de unidades disponíveis</li>
+            <li><strong>Nível Mínimo:</strong> Quantidade mínima antes de alerta</li>
+        </ul>
+    </div>
+</div>
+
+<!-- SEÇÃO: MODELAGEM DO BANCO DE DADOS -->
+<div id="modelagem" class="doc-section">
+    <div class="doc-content">
+        <h2>🗄️ Modelagem do Banco de Dados</h2>
+
+        <h3>Diagrama Entidade-Relacionamento (ER)</h3>
+        <p>O sistema utiliza 3 entidades principais:</p>
+
+        <div class="code-block">
+Ferramenta (1) ──── (N) Movimentacao
+    │
+    └──── (N) Alerta
+        </div>
+
+        <h3>Tabela: Ferramenta</h3>
+        <p>Armazena informações das ferramentas cadastradas</p>
+        <table class="table-doc">
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Restrições</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>Integer</td>
+                    <td>Identificador único</td>
+                    <td>PK, Auto-increment</td>
+                </tr>
+                <tr>
+                    <td>marca</td>
+                    <td>VARCHAR(100)</td>
+                    <td>Marca da ferramenta</td>
+                    <td>NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>modelo</td>
+                    <td>VARCHAR(100)</td>
+                    <td>Modelo da ferramenta</td>
+                    <td>NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>material</td>
+                    <td>VARCHAR(100)</td>
+                    <td>Material de fabricação</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>tamanho</td>
+                    <td>VARCHAR(50)</td>
+                    <td>Tamanho/dimensão</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>peso</td>
+                    <td>VARCHAR(50)</td>
+                    <td>Peso da ferramenta</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>tensao_eletrica</td>
+                    <td>VARCHAR(50)</td>
+                    <td>Tensão elétrica</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>descricao</td>
+                    <td>TEXT</td>
+                    <td>Descrição adicional</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>quantidade_estoque</td>
+                    <td>Integer</td>
+                    <td>Quantidade disponível</td>
+                    <td>DEFAULT 0</td>
+                </tr>
+                <tr>
+                    <td>nivel_minimo</td>
+                    <td>Integer</td>
+                    <td>Nível mínimo de alerta</td>
+                    <td>DEFAULT 1</td>
+                </tr>
+                <tr>
+                    <td>alerta_ativo</td>
+                    <td>Boolean</td>
+                    <td>Alerta habilitado</td>
+                    <td>DEFAULT True</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>DateTime</td>
+                    <td>Data de criação</td>
+                    <td>Auto</td>
+                </tr>
+                <tr>
+                    <td>atualizado_em</td>
+                    <td>DateTime</td>
+                    <td>Data de atualização</td>
+                    <td>Auto</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Tabela: Movimentacao</h3>
+        <p>Registra todas as entradas e saídas de ferramentas</p>
+        <table class="table-doc">
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Restrições</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>Integer</td>
+                    <td>Identificador único</td>
+                    <td>PK, Auto-increment</td>
+                </tr>
+                <tr>
+                    <td>ferramenta_id</td>
+                    <td>Integer</td>
+                    <td>Referência à ferramenta</td>
+                    <td>FK, NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>tipo</td>
+                    <td>VARCHAR(10)</td>
+                    <td>Tipo: entrada ou saída</td>
+                    <td>NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>quantidade</td>
+                    <td>Integer</td>
+                    <td>Quantidade movimentada</td>
+                    <td>NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>motivo</td>
+                    <td>VARCHAR(255)</td>
+                    <td>Motivo da movimentação</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>DateTime</td>
+                    <td>Data/hora do registro</td>
+                    <td>Auto</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Tabela: Alerta</h3>
+        <p>Gerencia alertas de estoque baixo</p>
+        <table class="table-doc">
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Restrições</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>Integer</td>
+                    <td>Identificador único</td>
+                    <td>PK, Auto-increment</td>
+                </tr>
+                <tr>
+                    <td>ferramenta_id</td>
+                    <td>Integer</td>
+                    <td>Referência à ferramenta</td>
+                    <td>FK, NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>tipo</td>
+                    <td>VARCHAR(20)</td>
+                    <td>Tipo de alerta</td>
+                    <td>NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>ativo</td>
+                    <td>Boolean</td>
+                    <td>Alerta habilitado</td>
+                    <td>DEFAULT True</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>DateTime</td>
+                    <td>Data de criação</td>
+                    <td>Auto</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SEÇÃO: DESENVOLVIMENTO DO BANCO DE DADOS -->
+<div id="desenvolvimento" class="doc-section">
+    <div class="doc-content">
+        <h2>⚙️ Desenvolvimento do Banco de Dados</h2>
+
+        <h3>Tecnologia Utilizada</h3>
+        <ul>
+            <li><strong>SGBD:</strong> SQLite 3</li>
+            <li><strong>ORM:</strong> Django ORM</li>
+            <li><strong>Migrações:</strong> Django Migrations</li>
+        </ul>
+
+        <h3>Scripts de Criação</h3>
+        <p>As tabelas foram criadas automaticamente através de migrações Django:</p>
+
+        <div class="code-block">
+python manage.py makemigrations
+python manage.py migrate
+        </div>
+
+        <h3>Relacionamentos</h3>
+        <ul>
+            <li><strong>Ferramenta → Movimentacao:</strong> Um-para-Muitos (1:N)
+                <ul>
+                    <li>Uma ferramenta pode ter múltiplas movimentações</li>
+                    <li>Cada movimentação pertence a uma ferramenta</li>
+                    <li>Deleção em cascata: deletar ferramenta deleta movimentações</li>
+                </ul>
+            </li>
+            <li><strong>Ferramenta → Alerta:</strong> Um-para-Muitos (1:N)
+                <ul>
+                    <li>Uma ferramenta pode ter múltiplos alertas</li>
+                    <li>Cada alerta pertence a uma ferramenta</li>
+                    <li>Deleção em cascata: deletar ferramenta deleta alertas</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Índices</h3>
+        <p>Índices criados para otimizar consultas:</p>
+        <ul>
+            <li>Índice em <code>Ferramenta.marca</code> e <code>Ferramenta.modelo</code> para busca rápida</li>
+            <li>Índice em <code>Movimentacao.ferramenta_id</code> para relacionamentos</li>
+            <li>Índice em <code>Movimentacao.criado_em</code> para ordenação por data</li>
+        </ul>
+
+        <h3>Backup e Recuperação</h3>
+        <p>O arquivo <code>db.sqlite3</code> contém todo o banco de dados. Para backup:</p>
+        <div class="code-block">
+cp db.sqlite3 db.sqlite3.backup
+        </div>
+    </div>
+</div>
